@@ -1,10 +1,11 @@
-![Forms.md cover image](https://res.cloudinary.com/dnriuttuy/image/upload/v1737557694/formsmd-og-image_qxkxec.png)
+<h1 align="center">Forms.md</h1>
 
-# Forms.md: Developer-first, open source Typeform alternative
+<p align="center"><strong>Build a multi-step form that changes with each answer.</strong></p>
+<p align="center"><a href="https://github.com/formsmd/formsmd">Upstream project</a> · <a href="#installation">Install</a> · <a href="#usage">Try the example</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="LICENSE">License</a></p>
 
-**Forms.md** (formerly Blocks.md) lets you build powerful multi-step forms and surveys with minimal code. Create production-ready forms that are privacy-focused, accessible, localizable, and themeable. Perfect for user onboarding, data collection, customer feedback, and much more. The best part? [It's completely free](https://forms.md/pricing/).
+<p align="center"><a href="#usage"><img src="docs/assets/readme/conditional-question.png" width="1000" alt="The display condition for positionOther sits beside the running form. Selecting Other reveals a text field filled with Sound designer."></a><br><sub>Select Other to enter a custom position. Switch to Founder and the follow-up field disappears.</sub></p>
 
-To learn more, please [visit the website](https://forms.md) or [read the docs](https://docs.forms.md).
+This fork follows [Forms.md](https://forms.md), formerly Blocks.md. Use [the documentation](https://docs.forms.md) for more form controls and examples.
 
 ## Installation
 
@@ -26,7 +27,8 @@ Or RTL version:
 <link rel="stylesheet" type="text/css" href="path/to/formsmd/dist/css/formsmd.rtl.min.css" />
 -->
 
-<!-- Forms.md JS bundle -->
+<!-- The example uses both Composer and Formsmd. -->
+<script src="path/to/formsmd/dist/js/composer.bundle.min.js"></script>
 <script src="path/to/formsmd/dist/js/formsmd.bundle.min.js"></script>
 ```
 
@@ -34,7 +36,9 @@ Or RTL version:
 
 ## Usage
 
-Create forms programmatically using the Composer class, then initialize them with the Formsmd class by passing in the template.
+Add a `<div id="onboarding-form-container"></div>` to the page. The following example uses a bundler. If you loaded both browser scripts above, omit the two imports and run the remaining code after the container and scripts.
+
+Choose **Other**, type a role, then choose **Founder**. The extra field should disappear. Continue to the next question and select **Recommendation** to see the conditional email step. Submissions require your own endpoint at `/api/onboard`. Use fictional answers when testing.
 
 ```javascript
 import "formsmd/dist/css/formsmd.min.css"; // Or import formsmd.rtl.min.css in case of RTL
@@ -120,6 +124,10 @@ npm run test
 ```
 
 Again, make sure you have the dev dependencies installed.
+
+## Contributing
+
+See the [fork guide](CONTRIBUTING.md) for small examples to include in a report and how to check a conditional form. Verify the target branch before sending work upstream.
 
 ## License
 
